@@ -3,23 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANATOMY - Analysis & Notation About Things, Objects & Machines in Yellow</title>
+    <title>ANATOMY</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <h1>ANATOMY</h1>
-        <p>ANATOMY - Analysis & Notation About Things, Objects & Machines in Yellow</p>
-        <input type="text" id="searchInput" placeholder="Search for an object...">
-        <button id="searchButton">Search</button>
-        <button id="darkModeToggle">Toggle Dark Mode</button>
-    </header>
-    <main id="results">
-        <div id="diagram"></div>
-        <div id="3d-container" style="width: 400px; height: 400px; margin: 20px auto;"></div>
-        <!-- Results will be displayed here -->
-    </main>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1 class="logo" id="logoHome">ANATOMY</h1>
+                <p class="tagline">Explore the essence of things</p>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search objects...">
+                    <button id="searchButton" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+                <button id="darkModeToggle" class="theme-toggle">☀️</button>
+            </div>
+        </header>
+
+        <!-- Home/Hero Section -->
+        <div id="homePage" class="home-page">
+            <!-- Animated Background -->
+            <div class="home-background">
+                <div class="gradient-shift"></div>
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+                <canvas id="particleCanvas"></canvas>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="home-hero">
+                <div class="hero-content">
+                    <h2 class="hero-title">
+                        <span class="title-word">Discover</span>
+                        <span class="title-word">The</span>
+                        <span class="title-word">Anatomy</span>
+                    </h2>
+                    <p class="hero-subtitle">Every object has a story. Explore the intricate details that make things work.</p>
+                    <div class="hero-cta">
+                        <button class="cta-button primary" id="exploreCTA">Start Exploring</button>
+                        <button class="cta-button secondary" id="scrollCTA">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Animated feature grid -->
+                <div class="feature-grid">
+                    <div class="feature-card" data-tilt>
+                        <div class="card-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <path d="M50 20 Q70 30 70 50 Q70 70 50 80 Q30 70 30 50 Q30 30 50 20 M50 50 L65 50" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="5" fill="currentColor"/>
+                                <path d="M40 35 Q50 25 60 35" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Detailed Anatomy</h3>
+                        <p>Explore 19 different objects with precise technical specifications</p>
+                    </div>
+                    <div class="feature-card" data-tilt>
+                        <div class="card-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="35" cy="25" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <rect x="30" y="35" width="10" height="40" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="35" cy="78" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="65" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <path d="M45 50 L55 50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M47 60 L63 70" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Technical Drawings</h3>
+                        <p>Blueprint-style technical specifications for every component</p>
+                    </div>
+                    <div class="feature-card" data-tilt>
+                        <div class="card-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="15" y="20" width="70" height="60" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <rect x="20" y="30" width="25" height="45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2,2"/>
+                                <rect x="55" y="30" width="25" height="45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2,2"/>
+                                <line x1="20" y1="52.5" x2="80" y2="52.5" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                                <circle cx="40" cy="70" r="3" fill="currentColor"/>
+                                <circle cx="60" cy="70" r="3" fill="currentColor"/>
+                                <path d="M25 35 L30 35 M25 45 L30 45 M25 55 L30 55" stroke="currentColor" stroke-width="1"/>
+                            </svg>
+                        </div>
+                        <h3>Interactive Design</h3>
+                        <p>Click any part to reveal detailed technical documentation</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Section -->
+                <div class="gallery-section" id="gallerySection">
+                    <h3 class="gallery-title">Explore All 19 Objects</h3>
+                    <div class="gallery-grid" id="galleryGrid"></div>
+                    <div class="gallery-note">Click any object to view its anatomy</div>
+                </div>
+
+                <!-- Scroll indicator -->
+                <div class="scroll-indicator">
+                    <div class="mouse"></div>
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </div>
+
+        <main id="results" class="results-main">
+            <div id="diagram" class="diagram-container"></div>
+            <div id="content" class="content-container"></div>
+        </main>
+    </div>
+
+    <!-- Blueprint Modal -->
+    <div id="blueprintModal" class="blueprint-modal">
+        <div class="blueprint-overlay"></div>
+        <div class="blueprint-container">
+            <button id="blueprintClose" class="blueprint-close">×</button>
+            <div id="blueprintContent" class="blueprint-content"></div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
