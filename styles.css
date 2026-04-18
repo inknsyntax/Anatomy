@@ -1,0 +1,117 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFD700; /* Gold background */
+    color: #000; /* Black text for contrast */
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dark body {
+    background-color: #333; /* Dark background */
+    color: #FFD700; /* Gold text */
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: #FFA500; /* Darker gold for header */
+    color: #000;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dark header {
+    background-color: #555; /* Darker header */
+    color: #FFD700;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2em;
+}
+
+input, button {
+    padding: 10px;
+    margin: 10px;
+    font-size: 1em;
+}
+
+button {
+    background-color: #000;
+    color: #FFD700;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #333;
+}
+
+.dark button {
+    background-color: #FFD700;
+    color: #000;
+}
+
+.dark button:hover {
+    background-color: #FFA500;
+}
+
+main {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#diagram {
+    margin: 20px 0;
+}
+
+.part {
+    cursor: pointer;
+    color: #0000FF; /* Blue for clickable parts */
+    text-decoration: underline;
+    transition: color 0.3s;
+}
+
+.part:hover {
+    color: #FF0000; /* Red on hover */
+}
+
+.dark .part {
+    color: #FFD700;
+}
+
+.dark .part:hover {
+    color: #FFA500;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 20px 0;
+    width: 100%;
+    max-width: 600px;
+}
+
+th, td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+}
+
+.dark th, .dark td {
+    border-color: #FFD700;
+}
+
+.animate {
+    animation: cycle 4s infinite;
+}
+
+@keyframes cycle {
+    0% { transform: translateY(0); }
+    25% { transform: translateY(-20px); }
+    50% { transform: translateY(0); }
+    75% { transform: translateY(20px); }
+    100% { transform: translateY(0); }
+}
